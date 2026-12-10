@@ -1,0 +1,6 @@
+search/commute_search
+verify/enumerate_witness
+search/solutions_rerun.txt
+*.aux
+*.log
+*.out

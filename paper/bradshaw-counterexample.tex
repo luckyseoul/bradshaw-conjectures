@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.85in,top=0.7in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks,pdftitle={A counterexample to Bradshaw's Conjecture 18},pdfauthor={Nicholas Perry}]{hyperref}
+\definecolor{boxfill}{HTML}{EEF5F6}
+\definecolor{boxline}{HTML}{2F5F6B}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\nm}[1]{\,#1\,}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A counterexample to Bradshaw's Conjecture 18}\par\vspace{6pt}
+{\large The arithmetic derivative and the Collatz map}\par\vspace{10pt}
+Nicholas Perry\qquad{\small ORCID 0009-0006-4412-4445}\par\vspace{2pt}
+{\small Independent researcher, Council Bluffs, Iowa\qquad December 10, 2026}
+\end{center}
+\vspace{6pt}
+
+Bradshaw [1, p.~16] asked which positive integers satisfy $D(C(n))=C(D(n))$. His Conjecture~18 allows
+a single exception, $606\,938\,385$, to the claim that every such integer is a compatible semiprime. A
+semiprime has exactly two prime factors counted with multiplicity. Bradshaw uses $C(n)=(3n+1)/2$
+for odd $n$ and $C(n)=n/2$ for even $n$. The arithmetic derivative $D$ takes the value one on primes and
+obeys the product rule [2].
+
+\begin{tcolorbox}[enhanced,colback=boxfill,colframe=boxline,boxrule=0.6pt,arc=0pt,before skip=10pt,after skip=10pt,left skip=0.3in,right skip=0.3in,width=0.9\linewidth,center]
+{\centering{\color{boxline}\boldmath$n = 14\,742\,475\,879 = 401\cdot 457\cdot 80\,447$}\par\vspace{2pt}
+At this product of three primes, $D(C(n)) = C(D(n)) = 103\,810\,175$.\par}
+\end{tcolorbox}
+
+\textbf{Proof.} For primes $a,b,c$, the product rule gives $D(abc)=ab+ac+bc$. Trial division by the primes
+through 283 verifies the primality of all six displayed factors. Direct evaluation gives
+\begin{align*}
+C(n) &= (3n+1)/2 = 22\,113\,713\,819 = 233\cdot 2\,671\cdot 35\,533,\\
+D(n) &= 183\,257 + 32\,259\,247 + 36\,764\,279 = 69\,206\,783,\\
+D(C(n)) &= 622\,343 + 8\,279\,189 + 94\,908\,643 = 103\,810\,175,\\
+C(D(n)) &= (3\cdot 69\,206\,783+1)/2 = 103\,810\,175.
+\end{align*}
+Since $n\neq 606\,938\,385$ and has three distinct prime factors, it contradicts Conjecture~18. It also represents the residue 1 mod 3, absent from Bradshaw's Table~1. Its squarefreeness is consistent with his
+separate Conjecture~19.\hfill$\square$
+
+\textbf{It is the least counterexample.} Bradshaw states that Table~1 is exhaustive below
+$a_{30}=6\,022\,735\,799$ [1], and $n$ lies above that bound. A segmented-sieve search of every integer
+$2\le m\le n$ finds 36 solutions: the 30 entries of Table~1, five further compatible semiprimes
+($6\,371\,331\,359$, $8\,975\,589\,239$, $10\,657\,078\,799$, $12\,860\,887\,439$, $13\,170\,630\,899$), and $n$ itself.
+The only solutions that are not compatible semiprimes are $606\,938\,385$ and $n$, so no smaller integer
+contradicts Conjecture~18, and Table~1 is confirmed below $a_{30}$.
+
+\textbf{How to find the example.} Write $n=abz$ and $C(n)=uvw$ with six odd prime factors. Put
+$A=ab$, $B=a+b$ and $T=(3A^2+A-B)/2$. Then $D(n)=A+Bz$ is a sum of three odd terms, hence odd. The equations $2uvw=3Az+1$ and $2(uv+uw+vw)=3(Bz+A)+1$ eliminate $z$ to give
+\[
+\bigl[A(u+v)-Buv\bigr]\,w = T - Auv.
+\]
+Whenever the coefficient of $w$ is nonzero, $a,b,u,v$ determine $w$ and hence $z$. Enumerating $a\le b\le 500$, $u\le 500$, $u\le v\le 5000$, retaining prime $w\ge v$ and prime $z\ge b$, reproduces the displayed witness.
+
+{\bfseries References}\par\vspace{-2pt}
+{\small
+[1] Z. P. Bradshaw, On a family of solutions to arithmetic differential equations involving the Collatz map. \emph{J. Integer Seq.} \textbf{28} (2025), Article 25.1.8, Conjecture 18. Journal text, p.~16. Preprint\\
+doi:\,10.13140/RG.2.2.18011.17449.\par\vspace{4pt}
+[2] E. J. Barbeau, Remarks on an arithmetic derivative. \emph{Canad. Math. Bull.} \textbf{4} (1961), 117--122.\\
+doi:\,10.4153/CMB-1961-013-0.\par\vspace{6pt}
+}
+{\footnotesize AI tools assisted with the search, verification, and drafting.}
+\end{document}
