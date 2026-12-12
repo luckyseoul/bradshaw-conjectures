@@ -11,7 +11,7 @@
 \definecolor{boxline}{HTML}{2F5F6B}
 \pagestyle{plain}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{3pt}
 \urlstyle{same}
 \newcommand{\sect}[1]{\par\vspace{4pt}{\large\bfseries #1}\par\vspace{1pt}}
 \begin{document}
@@ -19,7 +19,7 @@
 {\LARGE\bfseries Counterexamples to Bradshaw's Conjectures 18, 19 and 20}\par\vspace{6pt}
 {\large The arithmetic derivative and the Collatz map}\par\vspace{6pt}
 Nicholas Perry\qquad{\small ORCID 0009-0006-4412-4445}\par\vspace{2pt}
-{\small Independent researcher, Council Bluffs, Iowa\qquad December 12, 2026}
+{\small Independent researcher, Council Bluffs, Iowa\qquad December 11, 2026}
 \end{center}
 \vspace{0pt}
 
@@ -69,7 +69,7 @@ $T=(3A^2+A-B)/2$. Then $D(n)=A+Bz$ is odd, and the equations $2uvw=3Az+1$ and $2
 \[
 \bigl[A(u+v)-Buv\bigr]\,w = T-Auv .
 \]
-When the coefficient of $w$ is nonzero, $a,b,u,v$ determine $w$ and then $z$. Enumerating $a\le b\le 500$, $u\le 500$,
+If $A(u+v)=Buv$, then $1/u+1/v=1/a+1/b$ forces $\{u,v\}=\{a,b\}$ and $T-Auv=(A^2+A-B)/2>0$, so the coefficient of $w$ is nonzero and $a,b,u,v$ determine $w$ and then $z$. Enumerating $a\le b\le 500$, $u\le 500$,
 $u\le v\le 5000$, and keeping prime $w\ge v$ and prime $z\ge b$, gives exactly the witness $n_1$.
 
 \sect{2. Conjecture 19}
@@ -84,7 +84,7 @@ D(C(n_2))=4st+4(s+t)=3{,}364{,}704{,}635{,}036=(3D(n_2)+1)/2=C(D(n_2)).
 \]
 Since $3^2\mid n_2$, Conjecture~19 fails. With five prime factors counted with multiplicity, $n_2$ is a second counterexample to Conjecture~18.\hfill$\square$
 
-\textbf{Least counterexample.} No even integer is a solution: for $n=2m$, $D(C(n))=D(m)$, while $C(x)\ge x/2$
+\textbf{Least counterexample.} Every solution is odd [1, Prop.~2]; directly, for $n=2m$, $D(C(n))=D(m)$, while $C(x)\ge x/2$
 gives $C(D(n))\ge (m+2D(m))/2>D(m)$. Every odd $n\le n_2$ divisible by the square of a prime was then checked.
 Writing $n=q^2k$, so that $D(n)=2qk+q^2D(k)$, a segmented sieve computes $D(k)$ and $D(C(n))$ along arithmetic
 progressions for $q\le 3{,}000$; for larger $q$, $D(k)$ comes from a table and $C(n)$ is factored directly. The only
@@ -122,7 +122,7 @@ minimality.\hfill$\square$
 
 \textbf{Data and code.} The searches, checkers and scan logs are archived under doi:\,10.5281/zenodo.25045295
 and kept at \url{https://github.com/luckyseoul/bradshaw-conjectures}. Its script reruns every check, and
-\texttt{--full} repeats both exhaustive searches.
+\texttt{-{}-full} repeats both exhaustive searches.
 
 \sect{References}
 {\footnotesize
@@ -131,9 +131,8 @@ and kept at \url{https://github.com/luckyseoul/bradshaw-conjectures}. Its script
 doi:\,10.13140/RG.2.2.18011.17449.\par\vspace{2pt}
 [2] E. J. Barbeau, Remarks on an arithmetic derivative. \emph{Canad. Math. Bull.} \textbf{4} (1961), 117--122.
 doi:\,10.4153/CMB-1961-013-0.\par\vspace{2pt}
-[3] The Omega Institute, \emph{trureturing}: Bradshaw's Conjecture~20, Lean certificate
-BradshawConjectureTwentyRefutation, $(a,b,n)=(17,7,125)$.
-\url{https://github.com/the-omega-institute/trureturing}, accessed December 11, 2026.\par\vspace{4pt}
+[3] The Omega Institute, \emph{trureturing}: Bradshaw's Conjecture~20, Lean certificate for $(a,b,n)=(17,7,125)$, pull request \#8701, merged
+September 20, 2026, file \nolinkurl{D5/S0/Certificates/BradshawConjectureTwentyRefutation.lean}. \url{https://github.com/the-omega-institute/trureturing}, accessed December 11, 2026.\par\vspace{4pt}
 }
 {\footnotesize AI tools assisted with the search, construction, verification, and drafting.}
 \end{document}

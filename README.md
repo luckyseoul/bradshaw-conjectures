@@ -19,7 +19,7 @@ $$
 $n_1$ and $n_2$ are the least counterexamples, $n_2$ both for Conjecture 19 and for Conjecture 20 at $(3,1)$:
 
 - An exhaustive search of every integer from 2 to $n_1$ finds 36 solutions: the 30 entries of Bradshaw's Table 1 (confirming that the table is complete below $a_{30} = 6\,022\,735\,799$), five further compatible semiprimes (6 371 331 359, 8 975 589 239, 10 657 078 799, 12 860 887 439, 13 170 630 899) and $n_1$. All 36 are squarefree.
-- No even integer is a solution. A scan of every odd $n \le n_2$ divisible by the square of a prime finds only $n_2$.
+- No even integer is a solution (Bradshaw, Proposition 2). A scan of every odd $n \le n_2$ divisible by the square of a prime finds only $n_2$.
 
 [Read the two-page note (PDF)](paper/bradshaw-counterexamples.pdf)
 
