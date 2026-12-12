@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.75in,top=0.55in,bottom=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks,pdftitle={Counterexamples to Bradshaw's Conjectures 18, 19 and 20},pdfauthor={Nicholas Perry}]{hyperref}
+\definecolor{boxfill}{HTML}{EEF5F6}
+\definecolor{boxline}{HTML}{2F5F6B}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\urlstyle{same}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\large\bfseries #1}\par\vspace{1pt}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Counterexamples to Bradshaw's Conjectures 18, 19 and 20}\par\vspace{6pt}
+{\large The arithmetic derivative and the Collatz map}\par\vspace{6pt}
+Nicholas Perry\qquad{\small ORCID 0009-0006-4412-4445}\par\vspace{2pt}
+{\small Independent researcher, Council Bluffs, Iowa\qquad December 12, 2026}
+\end{center}
+\vspace{0pt}
+
+Bradshaw [1] studied the positive integers $n$ with $D(C(n))=C(D(n))$. Here $D$ is the arithmetic derivative [2],
+determined by $D(p)=1$ for primes and the product rule, and $C(n)=(3n+1)/2$ for odd $n$, $C(n)=n/2$ for even $n$.
+Semiprimes $pq$ and $rs$ are \emph{compatible} when $r$ and $s$ are the roots of $2x^2-(p+q)x+3pq+1$, so that
+$C(pq)=rs$ and $r+s=(p+q)/2$. Bradshaw's conjectures [1, p.~16] read:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item[18.] ``With the exception of $606938385$, the only solutions to the commutation problem $D(C(n))=C(D(n))$ are
+given by compatible semiprimes.''
+\item[19.] ``Every solution to the commutation problem $D(C(n))=C(D(n))$ is squarefree.''
+\item[20.] ``The solutions to the commutation problem $D(C_{a,b}(n))=C_{a,b}(D(n))$ are squarefree for every
+$a\equiv b \pmod 2$,'' where $C_{a,b}(n)=(an+b)/2$ for odd $n$ and $n/2$ for even $n$, so $C=C_{3,1}$.
+\end{itemize}
+Conjecture~20 was first refuted by a formal certificate of the Omega Institute [3], at $(a,b)=(17,7)$.
+
+\begin{tcolorbox}[enhanced,colback=boxfill,colframe=boxline,boxrule=0.6pt,arc=0pt,before skip=6pt,after skip=6pt,left skip=0.2in,right skip=0.2in,width=0.94\linewidth,center]
+\textbf{Theorem.}
+(a) $n_1 = 14{,}742{,}475{,}879 = 401\cdot 457\cdot 80{,}447$ satisfies $D(C(n_1))=C(D(n_1))=103{,}810{,}175$.
+It is the least counterexample to Conjecture~18.\par\vspace{3pt}
+(b) $n_2 = 2{,}243{,}018{,}819{,}997 = 3^3\cdot 19{,}157\cdot 4{,}336{,}523$ satisfies
+$D(C(n_2))=C(D(n_2))=3{,}364{,}704{,}635{,}036$. It is the least counterexample to Conjecture~19.\par\vspace{3pt}
+(c) The same $n_2$ is the least counterexample to Conjecture~20 at $(a,b)=(3,1)$, Bradshaw's original map. This is a
+second failure of Conjecture~20, independent of the first one, at $(17,7)$ [3].
+\end{tcolorbox}
+
+\sect{1. Conjecture 18}
+\textbf{Proof of (a).} For primes $a,b,c$ the product rule gives $D(abc)=ab+ac+bc$. Trial division verifies that
+all six displayed factors are prime, and direct evaluation gives
+\begin{align*}
+C(n_1) &= 22{,}113{,}713{,}819 = 233\cdot 2{,}671\cdot 35{,}533,\\
+D(n_1) &= 183{,}257 + 32{,}259{,}247 + 36{,}764{,}279 = 69{,}206{,}783,\\
+D(C(n_1)) &= 622{,}343 + 8{,}279{,}189 + 94{,}908{,}643 = 103{,}810{,}175,\\
+C(D(n_1)) &= (3\cdot 69{,}206{,}783+1)/2 = 103{,}810{,}175.
+\end{align*}
+Since $n_1\ne 606{,}938{,}385$ has three prime factors, it contradicts Conjecture~18.\hfill$\square$
+
+\textbf{Least counterexample.} Bradshaw states that his Table~1 of 30 solutions is exhaustive below
+$a_{30}=6{,}022{,}735{,}799$ [1], and $n_1$ lies above that bound. A segmented-sieve search of every integer
+$2\le m\le n_1$ finds 36 solutions: the 30 entries of Table~1, five further compatible semiprimes ($6{,}371{,}331{,}359$,
+$8{,}975{,}589{,}239$, $10{,}657{,}078{,}799$, $12{,}860{,}887{,}439$, $13{,}170{,}630{,}899$), and $n_1$. The only ones that
+are not compatible semiprimes are $606{,}938{,}385$ and $n_1$. This also confirms Table~1 below $a_{30}$. All 36 solutions are
+squarefree, and $n_1\equiv 1\pmod 3$, a residue absent from Table~1.
+
+\textbf{How the example was found.} Write $n=abz$ and $C(n)=uvw$ with six odd prime factors, and put $A=ab$, $B=a+b$,
+$T=(3A^2+A-B)/2$. Then $D(n)=A+Bz$ is odd, and the equations $2uvw=3Az+1$ and $2(uv+uw+vw)=3(Bz+A)+1$ eliminate $z$:
+\[
+\bigl[A(u+v)-Buv\bigr]\,w = T-Auv .
+\]
+When the coefficient of $w$ is nonzero, $a,b,u,v$ determine $w$ and then $z$. Enumerating $a\le b\le 500$, $u\le 500$,
+$u\le v\le 5000$, and keeping prime $w\ge v$ and prime $z\ge b$, gives exactly the witness $n_1$.
+
+\sect{2. Conjecture 19}
+\textbf{Proof of (b).} Write $p=19{,}157$, $r=4{,}336{,}523$, $s=19{,}081$ and $t=44{,}082{,}179$, all prime by trial
+division. Then $n_2=27pr$, and direct multiplication gives
+\[
+C(n_2)=3{,}364{,}528{,}229{,}996=4st,\qquad D(n_2)=27pr+27(p+r)=2{,}243{,}136{,}423{,}357,
+\]
+using $D(27)=27$. Since $p$ and $r$ are odd, $D(n_2)=27(pr+p+r)$ is odd. By the product rule and $D(4)=4$,
+\[
+D(C(n_2))=4st+4(s+t)=3{,}364{,}704{,}635{,}036=(3D(n_2)+1)/2=C(D(n_2)).
+\]
+Since $3^2\mid n_2$, Conjecture~19 fails. With five prime factors counted with multiplicity, $n_2$ is a second counterexample to Conjecture~18.\hfill$\square$
+
+\textbf{Least counterexample.} No even integer is a solution: for $n=2m$, $D(C(n))=D(m)$, while $C(x)\ge x/2$
+gives $C(D(n))\ge (m+2D(m))/2>D(m)$. Every odd $n\le n_2$ divisible by the square of a prime was then checked.
+Writing $n=q^2k$, so that $D(n)=2qk+q^2D(k)$, a segmented sieve computes $D(k)$ and $D(C(n))$ along arithmetic
+progressions for $q\le 3{,}000$; for larger $q$, $D(k)$ comes from a table and $C(n)$ is factored directly. The only
+solution found is $n_2$.
+
+\textbf{How the example was found.} Since $D(27)/27=D(4)/4=1$, taking $n=27pr$ and $C(n)=4st$ with odd primes
+$p,r,s,t$ cancels the terms of size $n$ in $2D(C(n))=3D(n)+1$. What remains is $8st=81pr+1$ and $8(s+t)=81(p+r)$.
+Eliminating $t$ gives
+\[
+81(p-s)(r-s)=73s^2-1,\qquad t=81(p+r)/8-s .
+\]
+For $s=19{,}081$, $(73s^2-1)/81=328{,}125{,}592=76\cdot 4{,}317{,}442$, and adding $s$ to the two factors gives $p$ and
+$r$. Running over primes $s\le 300{,}000$ and every factor pair, with both signs, gives exactly five solutions, each
+checked directly:
+\begin{center}\small\setlength{\tabcolsep}{9pt}
+\begin{tabular}{rrrrr}
+\toprule
+$n=27pr$ & $p$ & $r$ & $s$ & $t$\\
+\midrule
+$2{,}243{,}018{,}819{,}997$ & $19{,}157$ & $4{,}336{,}523$ & $19{,}081$ & $44{,}082{,}179$\\
+$2{,}882{,}899{,}760{,}157$ & $98{,}411$ & $1{,}084{,}981$ & $90{,}917$ & $11{,}890{,}927$\\
+$10{,}468{,}516{,}880{,}637$ & $237{,}163$ & $1{,}634{,}837$ & $209{,}431$ & $18{,}744{,}569$\\
+$11{,}535{,}464{,}836{,}557$ & $379{,}451$ & $1{,}125{,}941$ & $289{,}297$ & $14{,}952{,}797$\\
+$22{,}256{,}234{,}837{,}654{,}157$ & $176{,}389$ & $4{,}673{,}222{,}219$ & $176{,}383$ & $47{,}317{,}984{,}523$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{3. Conjecture 20}
+\textbf{First counterexample.} A Lean certificate [3] takes $(a,b)=(17,7)$ and $n=125=5^3$: $D(125)=75$,
+$C_{17,7}(125)=1{,}066=2\cdot 13\cdot 41$, and $D(1{,}066)=641=C_{17,7}(75)$. It leaves Conjectures 17--19 outside its scope.
+
+\textbf{Proof of (c).} Since $C_{3,1}=C$, Conjecture~20 at $(3,1)$ is Conjecture~19, so (b) gives the failure and its
+minimality.\hfill$\square$
+
+\textbf{Data and code.} The searches, checkers and scan logs are archived under doi:\,10.5281/zenodo.25045295
+and kept at \url{https://github.com/luckyseoul/bradshaw-conjectures}. Its script reruns every check, and
+\texttt{--full} repeats both exhaustive searches.
+
+\sect{References}
+{\footnotesize
+[1] Z. P. Bradshaw, On a family of solutions to arithmetic differential equations involving the Collatz map.
+\emph{J. Integer Seq.} \textbf{28} (2025), Article 25.1.8. Conjectures 18--20, p.~16. Earlier preprint
+doi:\,10.13140/RG.2.2.18011.17449.\par\vspace{2pt}
+[2] E. J. Barbeau, Remarks on an arithmetic derivative. \emph{Canad. Math. Bull.} \textbf{4} (1961), 117--122.
+doi:\,10.4153/CMB-1961-013-0.\par\vspace{2pt}
+[3] The Omega Institute, \emph{trureturing}: Bradshaw's Conjecture~20, Lean certificate
+BradshawConjectureTwentyRefutation, $(a,b,n)=(17,7,125)$.
+\url{https://github.com/the-omega-institute/trureturing}, accessed December 11, 2026.\par\vspace{4pt}
+}
+{\footnotesize AI tools assisted with the search, construction, verification, and drafting.}
+\end{document}

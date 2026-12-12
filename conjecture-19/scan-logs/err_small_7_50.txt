@@ -1,0 +1,13 @@
+done q=7
+done q=11
+done q=13
+done q=17
+done q=19
+done q=23
+done q=29
+done q=31
+done q=37
+done q=41
+done q=43
+done q=47
+ALLDONE
